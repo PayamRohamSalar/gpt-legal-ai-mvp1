@@ -1,0 +1,96 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+.installed.cfg
+dist/
+build/
+
+# Conda Environment
+conda-meta/
+.conda/
+
+# Environment Variables
+.env
+.env.local
+config.ini
+
+# Virtual env / IDE
+.venv/
+.env
+.vscode/
+.idea/
+
+# Database
+database/legal_assistant.db
+database/vector_db/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
+
+# Uploads
+web/uploads/*
+!web/uploads/.gitkeep
+
+# Cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Data files
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/db/
+data/vector/
+data/cache/
+data/raw/
+data/interim/
+data/temp/
+
+# Keep Phase-1 processed inputs
+!data/processed/
+!data/processed/metadata.json
+!data/processed/chunks.json
+
+# Model files
+models/
+
+# Temporary files
+temp/
+tmp/
+
+# OS / tools
+.DS_Store
+Thumbs.db
+
+# HF / cache
+huggingface/
+.cache/
+
+# My files
+docs/
+guide.txt
