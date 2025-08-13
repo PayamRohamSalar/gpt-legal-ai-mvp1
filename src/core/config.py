@@ -36,6 +36,10 @@ class Settings(BaseSettings):
     OLLAMA_MODEL: str = Field(default="qwen2.5:7b")
     GOOGLE_API_KEY: Optional[str] = None
 
+    # New
+    PER_DOC_LIMIT: int = Field(default=1)
+    SNIPPET_MAX_CHARS: int = Field(default=160)
+
     # ---- Derived helpers (Path) ----
     @computed_field
     @property
