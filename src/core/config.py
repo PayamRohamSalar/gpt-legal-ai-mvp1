@@ -1,31 +1,73 @@
+# File: src/core/config.py
+from __future__ import annotations
 from pathlib import Path
+from typing import Optional
 
-BASE_DIR = Path(__file__).resolve().parents[2]
-DATA_DIR = BASE_DIR / "data"
-RAW_DIR = DATA_DIR / "raw"
-PROCESSED_DIR = DATA_DIR / "processed"
+# Pydantic v2 imports
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import Field, computed_field
 
-# Paths for Phase 2
-DB_PATH: Path = Path("data/db/legal_assistant.db")
-VECTOR_DIR: Path = Path("data/vector")
+class Settings(BaseSettings):
+    """
+    Central configuration using Pydantic v2 settings.
+    Reads from environment and .env file. Provides
+    backward-compatible aliases without name conflicts.
+    """
 
-# Chroma collection
-VECTOR_COLLECTION: str = "legal_chunks"
+    # ---- Storage ----
+    SQLITE_DB_PATH: str = Field(default="data/db/legal_assistant.db")
+    CHROMA_PERSIST_DIR: str = Field(default="data/vector")
+    CHROMA_COLLECTION: str = Field(default="legal_chunks")
 
-# Embedding defaults
-EMBED_DEFAULT_MODE: str = "local"  # or "openai"
-EMBED_LOCAL_MODEL: str = "intfloat/multilingual-e5-base"
-EMBED_BATCH_SIZE: int = 64
-EMBED_NORMALIZE: bool = True
+    # ---- Embeddings ----
+    EMBED_LOCAL_MODEL: str = Field(default="intfloat/multilingual-e5-base")
+    EMBED_NORMALIZE: bool = Field(default=True)
+    USE_E5_PREFIX: bool = Field(default=True)
 
-DOCX_INPUT = RAW_DIR / "Part2_Legals.docx"
-OUT_INDIVIDUAL = PROCESSED_DIR / "individual_laws.json"
-OUT_DOCUMENTS = PROCESSED_DIR / "documents.json"
-OUT_METADATA = PROCESSED_DIR / "metadata.json"
-OUT_CHUNKS = PROCESSED_DIR / "chunks.json"
-OUT_REPORT = PROCESSED_DIR / "processing_report.json"
+    # ---- Retrieval / RAG ----
+    HYBRID_SEARCH: bool = Field(default=True)
+    USE_RERANKER: bool = Field(default=True)
+    TOP_K_VEC: int = Field(default=8)         # <-- Field (do NOT shadow this name)
+    TOP_K_KEYWORD: int = Field(default=12)    # <-- Field (do NOT shadow this name)
+    MAX_CONTEXT_CHARS: int = Field(default=8000)
 
-# chunking params
-CHUNK_MAX = 1000
-CHUNK_MIN = 200
-CHUNK_OVERLAP = 100
+    # ---- LLM ----
+    LLM_PROVIDER: str = Field(default="ollama")  # or "google_gemini"
+    OLLAMA_MODEL: str = Field(default="qwen2.5:7b")
+    GOOGLE_API_KEY: Optional[str] = None
+
+    # ---- Derived helpers (Path) ----
+    @computed_field
+    @property
+    def DB_PATH(self) -> Path:
+        """Resolved absolute path to SQLite DB file."""
+        return Path(self.SQLITE_DB_PATH).resolve()
+
+    @computed_field
+    @property
+    def VECTOR_DIR(self) -> Path:
+        """Resolved absolute path to Chroma persist directory."""
+        return Path(self.CHROMA_PERSIST_DIR).resolve()
+
+    # ---- Backward-compatible aliases (names differ from base fields) ----
+    @computed_field
+    @property
+    def RETRIEVE_TOPK_VEC(self) -> int:
+        """Alias kept for backward compatibility with older code."""
+        return self.TOP_K_VEC
+
+    @computed_field
+    @property
+    def RETRIEVE_TOPK_KEYWORD(self) -> int:
+        """Alias kept for backward compatibility with older code."""
+        return self.TOP_K_KEYWORD
+
+    # ---- Settings config ----
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+# Singleton
+settings = Settings()
