@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>دستیار هوشمند حقوقی</title>
+
+    <!-- Vazirmatn (CDN) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <h1>دستیار هوشمند حقوقی</h1>
+        <span class="version">نسخه: {{ app_version }}</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <label for="questionInput" class="sr-only">متن سؤال</label>
+        <textarea id="questionInput" rows="4" placeholder="سؤال خود را اینجا بنویسید و با «Ctrl+Enter» یا دکمهٔ «ارسال» بفرستید..."></textarea>
+        <div class="actions">
+          <button id="sendBtn" class="primary">ارسال</button>
+          <button id="clearBtn" class="secondary">پاک کردن</button>
+        </div>
+        <div id="errorBanner" class="error hidden"></div>
+        <div id="spinner" class="spinner hidden" aria-live="polite">در حال پردازش...</div>
+      </section>
+
+      <section id="answerCard" class="card hidden">
+        <h2>پاسخ</h2>
+        <div id="answerBody" class="answer-body"></div>
+      </section>
+
+      <section id="citationCard" class="card hidden">
+        <div class="card-header">
+          <h2>استنادات</h2>
+          <div class="inline-actions">
+            <button id="copyJsonBtn" class="secondary small hidden">کپی JSON</button>
+            <button id="downloadJsonBtn" class="secondary small hidden">دانلود JSON</button>
+          </div>
+        </div>
+        <ol id="citationsList" class="citations"></ol>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <small>© LegalAI-R&T-MVP</small>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
