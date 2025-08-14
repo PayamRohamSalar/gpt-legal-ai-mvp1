@@ -94,3 +94,5 @@ huggingface/
 # My files
 docs/
 guide.txt
+storage/*
+src/storage/*
